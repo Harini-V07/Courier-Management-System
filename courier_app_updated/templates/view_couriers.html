@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Couriers</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h2>Courier List</h2>
+    {% if couriers %}
+    <table>
+        <tr>
+            <th>Sender</th>
+            <th>Receiver</th>
+            <th>Weight (kg)</th>
+            <th>Destination</th>
+            <th>Shipment Type</th>
+        </tr>
+        {% for c in couriers %}
+        <tr>
+            <td>{{ c.sender }}</td>
+            <td>{{ c.receiver }}</td>
+            <td>{{ c.weight }}</td>
+            <td>{{ c.destination }}</td>
+            <td>{{ c.shipment_type }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No couriers added yet.</p>
+    {% endif %}
+</div>
+</body>
+</html>

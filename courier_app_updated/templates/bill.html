@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Billing</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h2>Billing Details</h2>
+    {% if couriers %}
+    <table>
+        <tr>
+            <th>Sender</th>
+            <th>Shipment Type</th>
+            <th>Weight (kg)</th>
+            <th>Bill (₹)</th>
+        </tr>
+        {% for c in couriers %}
+        <tr>
+            <td>{{ c.sender }}</td>
+            <td>{{ c.shipment_type }}</td>
+            <td>{{ c.weight }}</td>
+            <td>{{ c.bill }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No data available.</p>
+    {% endif %}
+</div>
+</body>
+</html>
